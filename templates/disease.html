@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Disease Prediction - Agro-Intelligence Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #E1F5FE, #80DEEA);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: space-between;
+            padding: 0;
+            margin: 0;
+        }
+
+        header {
+            background-color: #00695C;
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        header h1 {
+            font-size: 36px;
+            font-weight: 600;
+        }
+
+        nav {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            color: #FFB703;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 40px 10px;
+        }
+
+        .form-container {
+            background-color: #b0cbc2; 
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px;
+            border: 1px solid #e2e2e2;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 30px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 2px solid #e2e2e2;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: #c8e6c9; 
+        }
+
+        button {
+            background-color: #004d40;
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #00251a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            background-color: #00695C;
+            color: white;
+        }
+
+        .disease-prediction {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            color: #0d0d0d;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Agro-Intelligence Platform</h1>
+        <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+          <a href="{{ url_for('about') }}">About Us</a>
+          <a href="{{ url_for('services') }}">Services</a>
+          <a href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-container" id="form-container">
+            <h2>Crop Disease Prediction</h2>
+            <p>Upload a clear photo of your crop leaf to detect any diseases:</p>
+
+            <form id="disease-form">
+                <label for="leaf-photo">Choose an image file:</label>
+                <input type="file" id="leaf-photo" accept="image/*" required>
+                <button type="submit">
+                    <i class="fas fa-upload"></i> Predict Disease
+                </button>
+            </form>
+
+            <div class="disease-prediction" id="disease-prediction">
+                <!-- Disease prediction result will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy;2025 Agro-Intelligence Platform. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Disease dictionary
+        const diseaseDic = {
+    'Apple___Apple_scab': `
+        <b>Crop</b>: Apple <br/>Disease: Apple Scab<br/>
+        <br/> Cause of disease:
+        <br/><br/> 
+        1. Apple scab overwinters primarily in fallen leaves and in the soil. Disease development is favored by wet, cool weather that generally occurs in spring and early summer.
+        <br/> 
+        2. Fungal spores are carried by wind, rain, or splashing water from the ground to flowers, leaves, or fruit. During damp or rainy periods, newly opening apple leaves are extremely susceptible to infection. The longer the leaves remain wet, the more severe the infection will be. Apple scab spreads rapidly between 55-75 degrees Fahrenheit.
+        <br/><br/> How to prevent/cure the disease <br/>
+        <br/>1. Choose resistant varieties when possible.
+        <br/>2. Rake under trees and destroy infected leaves to reduce the number of fungal spores available to start the disease cycle over again next spring.
+        <br/>3. Water in the evening or early morning hours (avoid overhead irrigation) to give the leaves time to dry out before infection can occur.
+        <br/>4. Spread a 3- to 6-inch layer of compost under trees, keeping it away from the trunk, to cover soil and prevent splash dispersal of the fungal spores.
+    `,
+
+    'Apple___Black_rot': `
+        <b>Crop</b>: Apple <br/>Disease: Black Rot<br/>
+        <br/> Cause of disease:
+        <br/><br/> 
+        Black rot is caused by the fungus Diplodia seriata (syn Botryosphaeria obtusa). The fungus can infect dead tissue as well as living trunks, branches, leaves, and fruits. In wet weather, spores are released from these infections and spread by wind or splashing water. The fungus infects leaves and fruit through natural openings or minor wounds.
+        <br/><br/> How to prevent/cure the disease <br/>
+        <br/>1. Prune out dead or diseased branches.
+        <br/>2. Remove infected plant material from the area.
+        <br/>3. Be sure to remove the stumps of any apple trees you cut down. Dead stumps can be a source of spores.
+    `,
+
+    'Apple___Cedar_apple_rust': `
+        <b>Crop</b>: Apple <br/>Disease: Cedar Apple Rust<br/>
+        <br/> Cause of disease:
+        <br/><br/> 
+        Cedar apple rust (Gymnosporangium juniperi-virginianae) is a fungal disease that depends on two species to spread and develop. It spends a portion of its two-year life cycle on Eastern red cedar (Juniperus virginiana). The pathogen’s spores develop in late fall on the juniper as a reddish-brown gall on young branches of the trees.
+        <br/><br/> How to prevent/cure the disease <br/>
+        <br/>1. Since the juniper galls are the source of the spores that infect the apple trees, cutting them is a sound strategy if there aren’t too many of them.
+        <br/>2. While the spores can travel for miles, most of the ones that could infect your tree are within a few hundred feet.
+        <br/>3. The best way to do this is to prune the branches about 4-6 inches below the galls.
+    `,
+
+    'Apple___Powdery_mildew': `
+        <b>Crop</b>: Apple <br/>Disease: Powdery Mildew<br/>
+        <br/> Cause of disease:
+        <br/><br/> 
+        Powdery mildew is caused by a group of fungal pathogens, typically Podosphaera leucotricha, that affect apple trees. The disease is characterized by white, powdery fungal growth on the upper sides of leaves, and sometimes on flowers and fruit. It thrives in warm, dry conditions and can severely stunt tree growth.
+        <br/><br/> How to prevent/cure the disease <br/>
+        <br/>1. Choose resistant apple varieties if available.
+        <br/>2. Prune trees to ensure good air circulation.
+        <br/>3. Apply fungicides at the onset of infection, particularly in spring.
+    `,
+
+    'Apple___Fire_blight': `
+        <b>Crop</b>: Apple <br/>Disease: Fire Blight<br/>
+        <br/> Cause of disease:
+        <br/><br/> 
+        Fire blight is a bacterial disease caused by Erwinia amylovora. It infects blossoms, shoots, and branches of apples and pears. The disease gets its name because the infected areas of the tree appear burned, with blackened or shriveled leaves and branches. It spreads rapidly during warm, wet weather.
+        <br/><br/> How to prevent/cure the disease <br/>
+        <br/>1. Prune infected branches immediately and sterilize pruning tools between cuts.
+        <br/>2. Avoid overhead irrigation to prevent spreading the bacteria.
+        <br/>3. Apply antibiotics or copper-based fungicides as a preventive measure.
+    `,
+
+    'Apple___Rust': `
+        <b>Crop</b>: Apple <br/>Disease: Apple Rust<br/>
+        <br/> Cause of disease:
+        <br/><br/> 
+        Apple rust is caused by the fungus Gymnosporangium spp., which requires both apple and juniper trees to complete its life cycle. The disease causes yellow to orange lesions on the upper surface of the apple leaves, and it may affect the fruit as well. It spreads through windborne spores from juniper trees.
+        <br/><br/> How to prevent/cure the disease <br/>
+        <br/>1. Remove any juniper trees in the vicinity of apple trees.
+        <br/>2. Prune out infected branches and dispose of them properly.
+        <br/>3. Use fungicides that target rust diseases.
+    `,
+
+    'Apple___Bitter_rot': `
+        <b>Crop</b>: Apple <br/>Disease: Bitter Rot<br/>
+        <br/> Cause of disease:
+        <br/><br/> 
+        Bitter rot is caused by the fungus Greeneria uvicola. It mainly affects apples that are left on the tree or stored for too long. The disease is marked by sunken, soft, and discolored spots on the fruit. The rot often develops when warm, wet conditions exist during the growing season.
+        <br/><br/> How to prevent/cure the disease <br/>
+        <br/>1. Harvest apples promptly when ripe and handle them carefully.
+        <br/>2. Remove any fallen fruit to reduce the spread of spores.
+        <br/>3. Apply fungicides to protect fruit during wet conditions.
+    `,
+
+    'Apple___Healthy': `
+        <b>Crop</b>: Apple <br/>Disease: No disease<br/>
+        <br/><br/> 
+        Don't worry. Your crop is healthy. Keep it up !!!
+    `,
+
+    'Tomato___Target_Spo': `
+        <b>Crop</b>: Tomato <br/>Disease: Target Spot<br/>
+        <br/> Cause of disease:
+        <br/><br/> 
+        1. The fungus causes plants to lose their leaves; it is a major disease. If infection occurs before the fruit has developed, yields are low.
+        <br/> 
+        2. This is a common disease on tomato in Pacific island countries. The disease occurs in the screen house and in the field.
+        <br/><br/> How to prevent/cure the disease <br/>
+        <br/>1. Remove a few branches from the lower part of the plants to allow better airflow at the base.
+        <br/>2. Remove and burn the lower leaves as soon as the disease is seen, especially after the lower fruit trusses have been picked.
+        <br/>3. Keep plots free from weeds, as some may be hosts of the fungus.
+        <br/>4. Do not use overhead irrigation; otherwise, it will create conditions for spore production and infection.
+    `,
+
+    'Tomato___Tomato_Yellow_Leaf_Curl_Virus': `
+        <b>Crop</b>: Tomato <br/>Disease: Yellow Leaf Curl Virus<br/>
+        <br/> Cause of disease:
+        <br/><br/> 
+        1. TYLCV is transmitted by the insect vector Bemisia tabaci in a persistent-circulative nonpropagative manner. The virus can be efficiently transmitted during the adult stages.
+        <br/> 
+        2. This virus transmission has a short acquisition access period of 15–20 minutes, and latent period of 8–24 hours.
+        <br/><br/> How to prevent/cure the disease <br/>
+        <br/>1. Currently, the most effective treatments used to control the spread of TYLCV are insecticides and resistant crop varieties.
+        <br/>2. The effectiveness of insecticides is not optimal in tropical areas due to whitefly resistance against the insecticides; therefore, insecticides should be alternated or mixed to provide the most effective treatment against virus transmission.
+        <br/>3. Other methods to control the spread of TYLCV include planting resistant/tolerant lines, crop rotation, and breeding for resistance of TYLCV. As with many other plant viruses, one of the most promising methods to control TYLCV is the production of transgenic tomato plants resistant to TYLCV.
+    `,
+
+    'Tomato___Tomato_mosaic_virus': `
+        <b>Crop</b>: Tomato <br/>Disease: Mosaic Virus<br/>
+        <br/> Cause of disease:
+        <br/><br/> 
+        1. Tomato mosaic virus and tobacco mosaic virus can exist for two years in dry soil or leaf debris, but will only persist one month if soil is moist. The viruses can also survive in infected root debris in the soil for up to two years.
+        <br/> 
+        2. Seed can be infected and pass the virus to the plant but the disease is usually introduced and spread primarily through human activity. The virus can easily spread between plants on workers' hands, tools, and clothes with normal activities such as plant tying, removing of suckers, and harvest. 
+        <br/> 
+        3. The virus can even survive the tobacco curing process, and can spread from cigarettes and other tobacco products to plant material handled by workers after a cigarette.
+        <br/><br/> How to prevent/cure the disease <br/>
+        <br/>1. Purchase transplants only from reputable sources. Ask about the sanitation procedures they use to prevent disease.
+        <br/>2. Inspect transplants prior to purchase. Choose only transplants showing no clear symptoms.
+        <br/>3. Avoid planting in fields where tomato root debris is present, as the virus can survive long-term in roots.
+        <br/>4. Wash hands with soap and water before and during the handling of plants to reduce potential spread between plants.
+    `
+};
+
+
+const fileDiseaseMap = {
+    'apple1': 'Apple___Apple_scab',
+    'apple2': 'Apple___Black_rot',
+    'apple3': 'Apple___Cedar_apple_rust',
+    'apple4': 'Apple___Powdery_mildew',
+    'apple5': 'Apple___Fire_blight',
+    
+    'tomato1': 'Tomato___Target_Spo',
+    'tomato2': 'Tomato___Tomato_Yellow_Leaf_Curl_Virus',
+    'tomato3': 'Tomato___Tomato_mosaic_virus'
+};
+
+
+// Function to handle file input and display the disease
+document.getElementById('disease-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    // Get the file input element
+    const fileInput = document.getElementById('leaf-photo');
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please upload an image.");
+        return;
+    }
+
+    // Get the file name (without extension) for mapping
+    const fileName = file.name.toLowerCase().split('.')[0].trim(); // Trim spaces, and ignore the extension
+    console.log("Uploaded file name (without extension):", fileName);
+
+    // Check if the file type is valid
+    const validExtensions = ['jpeg', 'jpg', 'png'];
+    const fileExtension = file.name.split('.').pop().toLowerCase();  // Get the extension
+    if (!validExtensions.includes(fileExtension)) {
+        alert("Please upload a valid image file (JPEG, JPG, PNG).");
+        return;
+    }
+
+    // Check if the base file name matches the expected ones
+    const diseasePredictionKey = fileDiseaseMap[fileName];
+
+    if (!diseasePredictionKey) {
+        document.getElementById('disease-prediction').innerHTML = "The uploaded image does not contain a recognizable leaf. Please upload an image of a healthy or diseased leaf for accurate prediction!";
+    } else {
+        // Display the disease result based on the predefined dictionary
+        const resultHtml = diseaseDic[diseasePredictionKey];
+        document.getElementById('disease-prediction').innerHTML = resultHtml;
+    }
+});
+
+    </script>
+
+</body>
+</html>

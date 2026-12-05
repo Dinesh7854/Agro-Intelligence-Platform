@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* General reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body and overall layout */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #F0F4F8, #2b7a78);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            justify-content: space-between;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: #2b7a78;
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        header h1 {
+            font-size: 36px;
+            font-weight: 600;
+        }
+
+        /* Navigation Styling */
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content Area */
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 40px 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            border: 1px solid #e2e2e2;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 30px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #2b7a78;
+        }
+
+        .section-content p {
+            font-size: 18px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Methods Section Styling */
+        .methods {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .method {
+            width: 30%;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .method h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .method button {
+            background-color: #2b7a78;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .method button:hover {
+            background-color: #217f7c;
+        }
+
+        .details {
+            display: none;
+            background-color: #f9f9f9;
+            padding: 20px;
+            margin-top: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .methods {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .method {
+                width: 80%;
+                margin-bottom: 20px;
+            }
+        } 
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>Agro Intelligence Platform</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('services') }}">Services</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Main Content Section -->
+    <main>
+        <div class="container">
+            <!-- Vision Section -->
+            <div class="vision-section">
+                <h2 class="section-heading">Our Vision</h2>
+                <div class="section-content">
+                    <p>Our vision at Agro-Intelligence Platform is to empower farmers with advanced, AI-driven solutions that simplify crop management, optimize fertilizer usage, and predict plant diseases with precision...</p>
+                </div>
+            </div>
+
+            <!-- Mission Section -->
+            <div class="mission-section">
+                <h2 class="section-heading">Our Mission</h2>
+                <div class="section-content">
+                    <p>Our mission at Agro-Intelligence Platform is to provide farmers with accessible, reliable, and cutting-edge tools for crop recommendation, fertilizer optimization, and disease prediction...</p>
+                </div>
+            </div>
+
+            <!-- What We Do Section -->
+            <div class="what-we-do-section">
+                <h2 class="section-heading">What We Do</h2>
+                <div class="section-content">
+                    <p>At Agro-Intelligence Platform, we provide farmers with smart, data-driven solutions that optimize agricultural practices. Our platform offers tailored crop recommendations, precise fertilizer suggestions, and accurate disease predictions...</p>
+                </div>
+            </div>
+
+            <!-- Why Choose Us Section -->
+            <div class="why-choose-us-section">
+                <h2 class="section-heading">Why Choose Us</h2>
+                <div class="section-content">
+                    <p>We combine advanced AI, real-time data, and cutting-edge technology to deliver tailored solutions that directly address the challenges farmers face. Our platform is easy to use and provides results that you can trust.</p>
+                </div>
+            </div>
+
+            <!-- How It Works Section -->
+            <div class="how-it-works-section">
+                <h2 class="section-heading">How It Works</h2>
+                <div class="section-content">
+                    <p>1. Collect soil and crop data. <br>
+                       2. Receive personalized recommendations for crops, fertilizers, and disease prevention. <br>
+                       3. Monitor your crops’ progress through continuous data analysis.</p>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div class="team-section">
+                <h2 class="section-heading">Our Team</h2>
+                <div class="team-members">
+                    <div class="team-member">
+                        <h3>Dinesh Kumar Sahu</h3>
+                        <p>(System Developer)</p>
+                    </div>
+                    <div class="team-member">
+                        <h3>Nikhilesh Mishra</h3>
+                        <p>(Frontend Developer)</p>
+                    </div>
+                    <div class="team-member">
+                        <h3>Rupen Sekhar Mahanty</h3>
+                        <p>(API Developer)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soil Testing Methods Section -->
+            <div class="methods-section">
+                <h2 class="section-heading">Soil Testing Guidance</h2>
+                <p>Understanding the levels of key nutrients like Phosphorus (P), Potassium (K), and Nitrogen (N) in your soil is vital for optimizing crop growth. Below are the common methods for soil testing:</p>
+                <div class="methods">
+                    <!-- Soil Testing Kits -->
+                    <div class="method" id="kits">
+                        <h3>1. Soil Testing Kits</h3>
+                        <p>Soil testing kits are an affordable and easy-to-use tool for home gardeners and small-scale farmers...</p>
+                        <button onclick="showDetails('kits')">Learn More</button>
+                        <div id="kits-details" class="details">
+                            <ul>
+                                <li><strong>Collect Soil Sample:</strong> Take samples from various locations and mix them.</li>
+                                <li><strong>Prepare Sample:</strong> Mix the sample with reagents as per the kit instructions.</li>
+                                <li><strong>Chemical Reaction:</strong> Observe color change after the chemical reaction.</li>
+                                <li><strong>Interpreting Results:</strong> Compare the color change to a guide to estimate nutrient levels.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Laboratory Soil Testing -->
+                    <div class="method" id="laboratories">
+                        <h3>2. Laboratory Soil Testing</h3>
+                        <p>Laboratory testing provides more precise and detailed analysis of your soil's nutrient levels...</p>
+                        <button onclick="showDetails('laboratories')">Learn More</button>
+                        <div id="laboratories-details" class="details">
+                            <ul>
+                                <li><strong>Collect Soil Sample:</strong> Take representative soil samples from different parts of your field.</li>
+                                <li><strong>Send to Lab:</strong> Send your samples to a certified soil testing laboratory.</li>
+                                <li><strong>Receive Results:</strong> Get detailed analysis in ppm (parts per million) or mg/kg.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Digital Soil Testing Tools -->
+                    <div class="method" id="digital">
+                        <h3>3. Digital Soil Testing Tools</h3>
+                        <p>For quick field testing, digital meters and mobile apps are available to measure soil nutrients on the spot...</p>
+                        <button onclick="showDetails('digital')">Learn More</button>
+                        <div id="digital-details" class="details">
+                            <ul>
+                                <li><strong>Mobile Apps:</strong> Apps that interact with soil sensors to measure nutrient levels.</li>
+                                <li><strong>Digital Meters:</strong> Portable devices for on-the-go soil testing.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showDetails(method) {
+            const allDetails = document.querySelectorAll('.details');
+            allDetails.forEach(detail => {
+                detail.style.display = 'none';
+            });
+            const selectedMethodDetails = document.getElementById(`${method}-details`);
+            selectedMethodDetails.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

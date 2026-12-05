@@ -1,0 +1,21 @@
+<!-- templates/try_again.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+</head>
+<body>
+    <header>
+        <h1>Weather Data Error</h1>
+    </header>
+
+    <section>
+        <h2>Sorry, we couldn't fetch the weather data for the city you provided.</h2>
+        <p>Please check the city name and try again later.</p>
+        <a href="{{ url_for('crop_recommend') }}">Try Again</a>
+    </section>
+</body>
+</html>

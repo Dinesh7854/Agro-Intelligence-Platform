@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation - Agro-Intelligence Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+  
+      body {
+          font-family: 'Poppins', sans-serif;
+          background: linear-gradient(135deg, #F0F4F8, #2b7a78);
+          color: #333;
+          display: flex;
+          flex-direction: column;
+          height: 100vh;
+          justify-content: space-between;
+          padding: 0; /* Ensure no padding on the body */
+          margin: 0; /* Ensure no margin on the body */
+      }
+  
+      header {
+          background-color: #2b7a78;
+          color: white;
+          padding: 25px 0;
+          text-align: center;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+          border-radius: 8px;
+          width: 100%; /* Ensure the header spans the full width */
+          position: relative; /* Optional, for any future positioning needs */
+          margin: 0; /* Removes any margin */
+          box-sizing: border-box; /* Make sure padding doesn't affect the width */
+      }
+  
+      header h1 {
+          font-size: 36px;
+          font-weight: 600;
+      }
+  
+      nav {
+          margin-top: 10px;
+          display: flex;
+          justify-content: center;
+          gap: 30px;
+      }
+  
+      nav a {
+          color: white;
+          text-decoration: none;
+          font-weight: 500;
+          font-size: 18px;
+      }
+  
+      nav a:hover {
+          color: #ffb703;
+      }
+  
+      .container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-grow: 1;
+          padding: 40px 0;
+      }
+  
+      .form-container {
+          background-color: #d6e5e0; /* Light teal background for the form */
+          padding: 40px;
+          border-radius: 15px;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+          width: 100%;
+          max-width: 700px;
+          border: 1px solid #e2e2e2;
+      }
+  
+      h2 {
+          text-align: center;
+          font-size: 30px;
+          color: #333;
+          margin-bottom: 30px;
+      }
+  
+      label {
+          display: block;
+          margin-bottom: 12px;
+          font-size: 16px;
+          font-weight: 600;
+          color: #333;
+      }
+  
+      input, select {
+          width: 100%;
+          padding: 14px;
+          margin: 12px 0;
+          border: 2px solid #e2e2e2;
+          border-radius: 8px;
+          font-size: 16px;
+          background-color: #e5f1f0; /* Light teal color for inputs */
+          transition: border 0.3s ease;
+          box-sizing: border-box;
+      }
+  
+      input:focus, select:focus {
+          border-color: #2b7a78;
+          outline: none;
+      }
+  
+      input::placeholder, select::placeholder {
+          color: #999;
+      }
+  
+      button {
+          background-color: #217f7c;
+          color: white;
+          padding: 16px;
+          border: none;
+          border-radius: 8px;
+          width: 100%;
+          font-size: 18px;
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+          margin-top: 20px;
+          box-sizing: border-box;
+      }
+  
+      button:hover {
+          background-color: #014947;
+      }
+  
+      footer {
+          text-align: center;
+          padding: 15px 0;
+          background-color: #2b7a78;
+          color: white;
+      }
+  
+      .crop-recommendations {
+          text-align: center;
+          margin-top: 20px;
+          font-size: 18px;
+          color: #333;
+      }
+  
+      /* Responsive Design */
+      @media (max-width: 768px) {
+          header h1 {
+              font-size: 28px;
+          }
+  
+          .form-container {
+              padding: 25px;
+          }
+  
+          h2 {
+              font-size: 24px;
+          }
+  
+          button {
+              font-size: 16px;
+              padding: 12px;
+          }
+      }
+  </style>
+  
+</head>
+<body>
+
+    <header>
+        <h1>Agro-Intelligence Platform</h1>
+        <nav>
+          <a href="{{ url_for('home') }}">Home</a>
+          <a href="{{ url_for('about') }}">About Us</a>
+          <a href="{{ url_for('services') }}">Services</a>
+          <a href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <h2>Crop Recommendation</h2>
+
+            <form action="{{ url_for('crop_prediction') }}" method="post">
+                <label for="N">Enter Nitrogen (mg/kg, %):</label>
+                <input type="number" id="nitrogen" name="N" placeholder="Nitrogen (N)" required>
+
+                <label for="P">Enter Phosphorous (mg/kg, µg/g, %):</label>
+                <input type="number" id="phosphorous" name="P" placeholder="Phosphorous (P)" required>
+
+                <label for="K">Enter Potassium (mg/kg, %):</label>
+                <input type="number" id="potassium" name="K" placeholder="Potassium (K)" required>
+
+                <label for="temperature">Enter Temperature (°C):</label>
+                <input type="number" id="temperature" name="temperature" placeholder="Temperature (°C)" required>
+
+                <label for="humidity">Enter Humidity (%):</label>
+                <input type="number" id="humidity" name="humidity" placeholder="Humidity (%)" required>
+
+                <label for="ph">Enter pH Level:</label>
+                <input type="number" id="ph" name="ph" placeholder="pH Level" required>
+
+                <label for="rainfall">Enter Rainfall (mm):</label>
+                <input type="number" id="rainfall" name="rainfall" placeholder="Rainfall (mm)" required>
+
+                <label for="state">Select Your State:</label>
+                <select id="state" name="state" required onchange="populateCities()">
+                  <option value="" disabled selected>Select State</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                  <option value="Assam">Assam</option>
+                  <option value="Bihar">Bihar</option>
+                  <option value="Chhattisgarh">Chhattisgarh</option>
+                  <option value="Goa">Goa</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Haryana">Haryana</option>
+                  <option value="Himachal Pradesh">Himachal Pradesh</option>
+                  <option value="Jharkhand">Jharkhand</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Kerala">Kerala</option>
+                  <option value="Madhya Pradesh">Madhya Pradesh</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Manipur">Manipur</option>
+                  <option value="Meghalaya">Meghalaya</option>
+                  <option value="Mizoram">Mizoram</option>
+                  <option value="Nagaland">Nagaland</option>
+                  <option value="Odisha">Odisha</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Sikkim">Sikkim</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Tripura">Tripura</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Uttarakhand">Uttarakhand</option>
+                  <option value="West Bengal">West Bengal</option>
+                  <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                  <option value="Chandigarh">Chandigarh</option>
+                  <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                  <option value="Lakshadweep">Lakshadweep</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Puducherry">Puducherry</option>
+                  <option value="Ladakh">Ladakh</option>
+              </select>
+
+                <label for="city">Select Your City:</label>
+                <select id="city" name="city" required>
+                    <option value="" disabled selected>Select City</option>
+                </select>
+
+                <button type="submit">Get Crop Recommendation</button>
+            </form>
+
+            <div id="message" style="text-align:center; margin-top:20px;"></div>
+
+            <div class="crop-recommendations" id="crop-recommendations"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy;2025 Agro-Intelligence Platform. All rights reserved.</p>
+    </footer>
+
+    <script>
+          const cities = {
+            "Andhra Pradesh": [
+                "Hyderabad", "Visakhapatnam", "Vijayawada", "Tirupati", "Rajahmundry", "Kurnool", "Nellore", "Anantapur", "Chittoor", "West Godavari", "East Godavari", "Prakasam", "Srikakulam", "Krishna", "Kadapa", "Mahbubnagar", "Guntur"
+            ],
+            "Arunachal Pradesh": [
+                "Itanagar", "Naharlagun", "Tawang", "Ziro", "Bomdila", "Tezu", "Pasighat", "Namsai", "Aalo", "West Kameng", "East Kameng", "Kurung Kumey", "Pakhuis", "Upper Siang", "Lower Dibang Valley", "Anjaw", "Longding"
+            ],
+            "Assam": [
+                "Guwahati", "Dibrugarh", "Jorhat", "Silchar", "Nagaon", "Tinsukia", "Barpeta", "Tezpur", "Golaghat", "Bongaigaon", "Dhemaji", "Sonitpur", "Kamrup", "Cachar", "Karimganj", "Darrang", "Hailakandi", "Nalbari", "Baksa", "Chirang", "Udalguri"
+            ],
+            "Bihar": [
+    "Patna", "Gaya", "Bhagalpur", "Muzaffarpur", "Munger", "Purnia", "Darbhanga", "Buxar", "Samastipur", "Siwan", "Araria", "Bhojpur", "Nalanda", "Katihar", "Saran", "Buxar", "Madhepura", "Khagaria", "Lakhisarai", "Sheikhpura"
+  ],
+  "Chhattisgarh": [
+    "Raipur", "Bilaspur", "Durg", "Korba", "Raigarh", "Jagdalpur", "Ambikapur", "Dhamtari", "Janjgir-Champa", "Mahasamund", "Surguja", "Kondagaon", "Balod", "Bemetara", "Mungeli", "Bilaspur", "Rajnandgaon", "Korba", "Kanker"],
+  "Goa": [
+    "Panaji", "Vasco da Gama", "Mapusa", "Margao", "Ponda", "Quepem", "Canacona", "Bicholim", "Cortalim"
+  ],
+  "Gujarat": [
+    "Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Junagadh", "Anand", "Nadiad", "Himmatnagar", "Porbandar", "Mehsana", "Navsari", "Patan", "Banaskantha", "Kheda", "Mahisagar", "Dahod", "Panchmahal", "Gir Somnath"
+  ],
+  "Haryana": [
+    "Chandigarh", "Gurugram", "Faridabad", "Panipat", "Hisar", "Karnal", "Ambala", "Yamunanagar", "Rohtak", "Sonipat", "Jind", "Kaithal", "Kurukshetra", "Bhiwani", "Mahendragarh", "Rewari", "Fatehabad", "Palwal"
+  ],
+  "Himachal Pradesh": [
+    "Shimla", "Kullu", "Manali", "Dharamshala", "Mandi", "Solan", "Kangra", "Bilaspur", "Chamba", "Hamirpur", "Kangra", "Sirmaur", "Una"
+  ],
+  "Jharkhand": [
+    "Ranchi", "Jamshedpur", "Dhanbad", "Deoghar", "Hazaribagh", "Bokaro", "Giridih", "Dumka", "Chaibasa", "Pakur", "Garhwa", "Palamu", "Latehar", "Simdega", "Khunti", "Lohardaga", "Ramgarh", "Chatra", "Koderma", "Sahebganj"
+  ],
+  "Karnataka": [
+    "Bangalore", "Mysore", "Hubli", "Mangalore", "Belagavi", "Shimoga", "Ballari", "Tumkur", "Raichur", "Chitradurga", "Bagalkot", "Chikkaballapur", "Chikkamagaluru", "Dakshina Kannada", "Hassan", "Kodagu", "Kolar", "Mandya", "Udupi", "Chamarajanagar"
+  ],
+  "Kerala": [
+    "Thiruvananthapuram", "Kochi", "Kozhikode", "Kottayam", "Alappuzha", "Thrissur", "Kannur", "Malappuram", "Palakkad", "Pathanamthitta", "Idukki", "Wayanad", "Kollam", "Ernakulam", "Kasargod", "Vayanadu", "Pathanamthitta"
+  ],
+  "Madhya Pradesh": [
+    "Bhopal", "Indore", "Gwalior", "Jabalpur", "Ujjain", "Sagar", "Dewas", "Shivpuri", "Ratlam", "Guna", "Katni", "Chhindwara", "Mandsaur", "Sehore", "Vidisha", "Rewa", "Satna", "Tikamgarh", "Shahdol", "Anuppur", "Dindori"
+  ],
+  "Maharashtra": [
+    "Mumbai", "Pune", "Nagpur", "Nashik", "Thane", "Aurangabad", "Solapur", "Jalgaon", "Akola", "Amravati", "Kolhapur", "Bhandara", "Nanded", "Latur", "Raigad", "Satara", "Sangli", "Parbhani", "Beed", "Chandrapur"
+  ],
+  "Manipur": [
+    "Imphal", "Churachandpur", "Thoubal", "Kangpokpi", "Bishnupur", "Chandel"
+  ],
+  "Meghalaya": [
+    "Shillong", "Tura", "Jowai", "Nongpoh", "Williamnagar", "Baghmara"
+  ],
+  "Mizoram": [
+    "Aizawl", "Champhai", "Kolasib", "Lunglei", "Siaha", "Serchhip"
+  ],
+  "Nagaland": [
+    "Kohima", "Dimapur", "Mokokchung", "Tuensang", "Zunheboto", "Phek"
+  ],
+  "Odisha": [
+    "Bhubaneswar", "Cuttack", "Rourkela", "Berhampur", "Sambalpur", "Gunupur","Rayagada","Koraput", "Balasore", "Kendrapara", "Puri", "Khurda", "Jagatsinghpur", "Dhenkanal", "Nayagarh", "Ganjam", "Kalahandi", "Mayurbhanj"
+  ],
+  "Punjab": [
+    "Amritsar", "Chandigarh", "Ludhiana", "Jalandhar", "Patiala", "Bathinda", "Mohali", "Ferozepur"
+  ],
+  "Rajasthan": [
+    "Jaipur", "Udaipur", "Jodhpur", "Kota", "Bikaner", "Ajmer", "Alwar", "Beawar", "Pali", "Jaisalmer", "Barmer", "Bhilwara", "Churu", "Jhunjhunu", "Sikar", "Nagaur", "Tonk", "Dholpur", "Sawai Madhopur", "Hanumangarh"
+  ],
+  "Sikkim": [
+    "Gangtok", "Namchi", "Pakyong", "Mangan"
+  ],
+  "Tamil Nadu": [
+    "Chennai", "Coimbatore", "Madurai", "Salem", "Tiruchirappalli", "Erode", "Vellore", "Tirunelveli", "Cuddalore", "Thanjavur", "Dindigul", "Kanchipuram", "Theni", "Villupuram", "Ramanathapuram"
+  ],
+  "Telangana": [
+    "Hyderabad", "Warangal", "Khammam", "Karimnagar", "Nizamabad", "Mahabubnagar"
+  ],
+  "Tripura": [
+    "Agartala", "Udaipur", "Dharmanagar", "Kailashahar", "Sabroom"
+  ],
+  "Uttar Pradesh": [
+    "Lucknow", "Agra", "Varanasi", "Kanpur", "Allahabad", "Meerut", "Ghaziabad", "Mathura", "Bareilly", "Aligarh", "Muzaffarnagar", "Gorakhpur", "Moradabad", "Firozabad", "Saharanpur", "Etawah", "Budaun"
+  ],
+  "Uttarakhand": [
+    "Dehradun", "Nainital", "Haridwar", "Rishikesh", "Haldwani"
+  ],
+  "West Bengal": [
+    "Kolkata", "Siliguri", "Durgapur", "Asansol", "Howrah", "Burdwan", "Kolkata", "Murshidabad"
+  ],
+  "Andaman and Nicobar Islands": [
+    "Port Blair", "Diglipur", "Mayabunder"
+  ],
+  "Chandigarh": [
+    "Chandigarh"
+  ],
+  "Dadra and Nagar Haveli and Daman and Diu": [
+    "Daman", "Diu", "Silvassa"
+  ],
+  "Lakshadweep": [
+    "Kavaratti", "Minicoy", "Agatti"
+  ],
+  "Delhi": [
+    "Delhi"
+  ],
+  "Puducherry": [
+    "Puducherry"
+  ],
+  "Ladakh": [
+    "Leh", "Kargil"
+  ]
+        };
+        function populateCities() {
+            const state = document.getElementById("state").value;
+            const citySelect = document.getElementById("city");
+            citySelect.innerHTML = "<option value='' disabled selected>Select City</option>";
+            if (state && cities[state]) {
+                cities[state].forEach(city => {
+                    const option = document.createElement("option");
+                    option.value = city;
+                    option.textContent = city;
+                    citySelect.appendChild(option);
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>

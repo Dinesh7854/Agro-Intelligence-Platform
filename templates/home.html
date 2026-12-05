@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro-Intelligence Platform</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+ body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    box-sizing: border-box;
+}
+
+.text-wh {
+    color: white;
+}
+
+/* Header Styling */
+/* Overall Header Styling */
+/* Overall Header Styling */
+/* Overall Header Styling */
+/* Overall Header Styling */
+/* Overall Header Styling */
+header {
+    width: 100%;
+    background: linear-gradient(135deg, #004d40, #00695c); /* Gradient background */
+    padding: 30px 0;
+    color: white;
+    text-align: center;
+    z-index: 1000;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2); /* Stronger shadow for depth */
+    position: relative;
+    border-bottom: 3px solid #00695c; /* Bottom border for distinction */
+    transition: background-color 0.3s ease;
+    /* Neon glow effect on border */
+    border-top: 3px solid transparent;
+    box-shadow: 0px 0px 30px rgba(0, 255, 255, 0.5); /* Adding neon glow effect */
+}
+
+/* Logo Styling */
+header .logo {
+    max-width: 80px;
+    height: auto;
+    vertical-align: middle;
+    margin-left: 20px;
+    transition: transform 0.3s ease, rotate 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease; 
+}
+
+header .logo:hover {
+    transform: scale(1.1) rotate(15deg);
+    filter: brightness(1.2);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.7); /* Neon glow around logo */
+}
+
+/* Header Content Styling */
+.header-content {
+    margin-top: 20px;
+}
+
+/* Gradient Text for Header Title */
+.header-content h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(to right, #ff7f50, #00bcd4); /* Gradient effect */
+    -webkit-background-clip: text; /* Applies the gradient to text */
+    color: transparent; /* Makes text transparent to show gradient */
+    transition: text-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.header-content h1:hover {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5); /* Intensified text-shadow on hover */
+    transform: scale(1.05); /* Slight zoom effect on hover */
+}
+
+/* Hover Animation for Subtitle */
+.header-content h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 15px 0;
+    color: #cfcfcf;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.header-content h4:hover {
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+/* Navigation Bar Styling */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px 0;
+    border-top: 2px solid #00695c;
+    transition: padding 0.3s ease;
+}
+
+/* Navigation Link Styling */
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 5px;
+    position: relative;
+    transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease, box-shadow 0.3s ease;
+    text-transform: uppercase; /* All navigation links in uppercase */
+    letter-spacing: 1px; /* Spacing for a cleaner look */
+}
+
+/* Hover Effect with Neon Glow for Links */
+nav a:hover {
+    background-color: #00695c;
+    transform: scale(1.05);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.7); /* Neon glow on hover */
+}
+
+/* Active Navigation Link */
+nav a.active {
+    background-color: #004d40;
+    color: #fff;
+}
+
+/* Sliding Underline on Hover */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #ffffff;
+    transition: width 0.3s ease;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Navigation Icon Styling */
+nav i {
+    margin-right: 8px;
+    font-size: 1rem; /* Reduced size of icons */
+}
+
+/* Responsive Design for smaller screens */
+/* Responsive Design for smaller screens */
+@media (max-width: 768px) {
+    header {
+        padding: 20px 0;
+    }
+
+    .header-content h1 {
+        font-size: 1.1rem;
+    }
+
+    .header-content h4 {
+        font-size: 1.4rem;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 12px; /* Reduced the gap between items */
+        padding: 15px 0; /* Slightly reduced padding */
+    }
+
+    nav a {
+        padding: 10px 20px; /* Reduced padding on mobile for compact design */
+        font-size: 0.9rem; /* Reduced font size for navigation links */
+    }
+
+    nav i {
+        font-size: 0.8rem; /* Further reduced icon size for mobile */
+    }
+}
+
+
+
+/* Core Values Section */
+.core-value {
+    padding: 100px 20px;
+    background-color: #f4f9fb; /* Light background color */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05); /* Light shadow to create a depth effect */
+}
+
+.core-value .container {
+    padding: 50px 20px;
+    background-color: #ffffff; /* White background to give contrast */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Soft box-shadow for a floating effect */
+}
+
+/* Heading Styles */
+.core-value h4 {
+    font-size: 2rem;
+    color: #004d40;
+    margin-top: 20px;
+    font-weight: 600; /* Increased weight for a bolder look */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* List Styling */
+.core-value ul {
+    list-style-type: square;
+    margin-top: 20px;
+    padding-left: 30px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.core-value ul li {
+    color: #34495e;
+    margin-bottom: 12px;
+    transition: transform 0.3s ease;
+}
+
+.core-value ul li:hover {
+    transform: translateX(10px); /* Slight movement for interactive feel */
+}
+
+.core-value ul li span.icon {
+    margin-right: 15px;
+    color: #2980b9;
+    font-size: 1.4rem;
+}
+
+/* Core Right Section */
+.core-right h3 {
+    font-size: 2.2rem;
+    color: #004d40;
+    font-weight: 700;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover Effects for Core Right Section */
+.core-right h3:hover {
+    color: #27ae60;
+    transform: scale(1.05);
+}
+
+/* Text Styling for Paragraph */
+.core-right p {
+    font-size: 1.2rem;
+    color: #555;
+    line-height: 1.8;
+    text-align: justify;
+    margin-top: 15px;
+}
+
+/* Styling for Core Left Image */
+.core-left img {
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15); /* Stronger shadow for core-left images */
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.core-left img:hover {
+    transform: scale(1.05); /* Slight zoom on hover */
+}
+
+/* Optional: Styling for the "Our Impact in Numbers" section */
+.chart-container img {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.chart-container img:hover {
+    transform: scale(1.05); /* Add zoom effect for charts */
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+    .core-value .container {
+        padding: 40px 15px;
+    }
+
+    .core-right h3 {
+        font-size: 1.7rem;
+    }
+
+    .core-value ul {
+        padding-left: 20px;
+    }
+
+    .core-value ul li {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .core-value .container {
+        padding: 40px 15px;
+    }
+
+    .core-right h3 {
+        font-size: 1.6rem;
+    }
+
+    .core-right p {
+        font-size: 1rem;
+    }
+
+    .core-value ul {
+        padding-left: 15px;
+    }
+
+    .core-value ul li {
+        font-size: 1rem;
+    }
+}
+
+/* For very small devices (mobile) */
+@media (max-width: 480px) {
+    .core-value {
+        padding: 40px 10px;
+    }
+
+    .core-value h4 {
+        font-size: 1.6rem;
+        text-align: center;
+    }
+
+    .core-right h3 {
+        font-size: 1.4rem;
+        text-align: center;
+    }
+
+    .core-right p {
+        font-size: 0.9rem;
+    }
+
+    .core-value ul {
+        padding-left: 10px;
+    }
+
+    .core-value ul li {
+        font-size: 0.9rem;
+    }
+
+    .core-left img {
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* Services Section */
+.blog {
+    padding: 60px 0;
+    background-color: #f0f4f7;
+    margin-left: 0; /* Ensure that the content starts from the left side */
+}
+
+.blog .heading {
+    font-size: 2rem;
+    color: #004d40;
+    font-weight: bold;
+    text-align: center;
+}
+
+.blog-grids {
+    display: flex;
+    justify-content: center; /* Center items horizontally */
+    gap: 30px; /* Add some space between items */
+    padding: 0 20px;
+}
+
+.blog-left,
+.blog-middle,
+.blog-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center items within each block */
+    justify-content: flex-start;
+    text-align: center; /* Align text to the center */
+    width: 300px; /* Set fixed width for the blocks */
+}
+
+.blog-left img,
+.blog-middle img,
+.blog-right img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 350px; /* Increase max-width for larger images */
+}
+
+.blog-info {
+    background-color: rgba(255, 255, 255, 0.8); /* Slight transparent background */
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.blog-info h4 {
+    font-size: 1.5rem;
+    color: #00796b;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.blog-info p {
+    font-size: 1rem;
+    color: #555;
+    margin-top: 10px;
+}
+
+/* Footer Section */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #004d40;
+    color: white;
+}
+
+footer .logo2 a {
+    color: white;
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+footer .contact-left-footer {
+    margin-top: 20px;
+    font-size: 1.1rem;
+}
+
+.move-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #333;
+    color: white;
+    padding: 10px;
+    border-radius: 50%;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+/* Banner Section */
+.banner_w3lspvt {
+    background: linear-gradient(45deg, #00796b, #004d40);
+    color: white;
+    padding: 60px 0 40px;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.5);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.banner-top {
+    position: relative;
+}
+
+/* Testimonials Section */
+.testimonials {
+    background-color: #fff;
+    padding: 60px 20px;
+}
+
+.testimonials h3 {
+    font-size: 2.5rem;
+    color: #004d40;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.testimonial-item {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    background-color: #f1f1f1;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.testimonial-item p {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+.testimonial-item h5 {
+    font-size: 1.4rem;
+    color: #004d40;
+    margin-top: 15px;
+}
+
+/* Contact Section */
+.contact-section {
+    background-color: #f0f4f7;
+    padding: 60px 20px;
+}
+
+.contact-section h3 {
+    font-size: 2.5rem;
+    color: #004d40;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-section form {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.contact-section form input,
+.contact-section form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.contact-section form button {
+    background-color: #00796b;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.contact-section form button:hover {
+    background-color: #004d40;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    header .logo {
+        max-width: 40px;
+    }
+
+    .banner-w3lspvt h3 {
+        font-size: 2rem;
+    }
+
+    .core-value .container {
+        padding: 20px;
+    }
+
+    .core-right h3 {
+        font-size: 1.5rem;
+    }
+
+    .core-value h3 {
+        font-size: 1.8rem;
+    }
+
+    .blog-grids {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .blog-left,
+    .blog-middle,
+    .blog-right {
+        width: 80%;
+        margin-bottom: 20px;
+    }
+
+    .testimonial-item {
+        max-width: 90%;
+    }
+
+    .contact-section form {
+        width: 90%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+    
+    <header>
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo" alt="Logo"> 
+            <h1 class="text-wh">Agro-Intelligence Platform</h1>
+        </div>
+        <div class="header-content">
+            
+            <h4 class="text-wh">Get informed decisions about your farming strategy.</h4>
+        </div>
+        <!-- Navigation Bar -->
+        <nav>
+            <a href="{{ url_for('home') }}"><i class="fas fa-home"></i>Home</a>
+            <a href="{{ url_for('services') }}"><i class="fas fa-cogs"></i>Services</a>
+            <a href="{{ url_for('crop_recommend') }}"><i class="fas fa-seedling"></i>Crop Recommendation</a>
+            <a href="{{ url_for('fertilizer_recommendation') }}"><i class="fas fa-cogs"></i>Fertilizer Recommendation</a>
+            <a href="{{ url_for('disease_prediction') }}"><i class="fas fa-bug"></i>Crop Disease Prediction</a>
+            <a href="{{ url_for('about') }}"><i class="fas fa-info-circle"></i>About Us</a>
+            <a href="{{ url_for('contact') }}"><i class="fas fa-envelope"></i>Contact</a>
+
+            
+        </nav>
+    </header>
+  
+    <!-- Core Values Section -->
+<!-- Core Values Section -->
+<section class="core-value" style="background-color: #f4f9fb; padding: 50px 0;">
+    <div class="container">
+        <!-- Title and Description -->
+        <h1 class="heading mb-sm-5 mb-4 text-center" style="font-family: 'Roboto', sans-serif; color: #004d40; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); font-size: 3rem; letter-spacing: 1px;">
+            About Us
+        </h1>
+        <div class="row justify-content-center">
+            <div class="col-lg-8 core-right">
+                <h3 class="text-center" style="font-size: 1.8rem; color: #2c3e50; font-weight: 600; line-height: 1.5; text-transform: uppercase; letter-spacing: 1px;">
+                    Improving Agriculture, Improving Lives, Cultivating Crops to Increase Farmers' Profit.
+                </h3>
+                <p style="font-size: 1.1rem; color: #34495e; text-align: justify; line-height: 1.8; padding: 15px; background-color: #ffffff; border-left: 5px solid #27ae60; margin-top: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+                    We use state-of-the-art machine learning and deep learning technologies to guide you through the entire farming process. Make informed decisions to understand the demographics of your area, the factors that affect your crops, and keep them healthy for a successful yield. Our platform offers tailored solutions to help farmers maximize productivity and minimize costs.
+                </p>
+                
+                <!-- Mission Section -->
+                <h4 style="font-size: 1.5rem; color: #27ae60; font-weight: 600; text-transform: uppercase; margin-top: 30px; letter-spacing: 1px;">Our Mission</h4>
+                <p style="font-size: 1.1rem; color: #34495e; text-align: justify; line-height: 1.8; padding: 15px; background-color: #ffffff; border-left: 5px solid #27ae60; margin-top: 10px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+                    Our mission is to revolutionize farming practices through data-driven insights. By analyzing weather patterns, soil health, and crop conditions, we provide actionable recommendations that boost crop quality and yield.
+                </p>
+                
+                <!-- What We Offer -->
+                <h4 style="font-size: 1.5rem; color: #27ae60; font-weight: 600; text-transform: uppercase; margin-top: 30px; letter-spacing: 1px;">What We Offer</h4>
+                <div class="row">
+                    <div class="col-md-4 text-center mb-4">
+                        <div class="icon" style="font-size: 3.5rem; color: #2980b9; transition: transform 0.3s ease; margin-bottom: 15px; cursor: pointer;">
+                            &#x1F33F;
+                        </div>
+                        <h5 style="font-size: 1.3rem; color: #2c3e50; font-weight: 600; margin-bottom: 10px; text-transform: uppercase;">Personalized Crop Recommendations</h5>
+                        <p style="font-size: 1.1rem; color: #34495e;">Based on local environmental factors to improve yield.</p>
+                    </div>
+                    <div class="col-md-4 text-center mb-4">
+                        <div class="icon" style="font-size: 3.5rem; color: #2980b9; transition: transform 0.3s ease; margin-bottom: 15px; cursor: pointer;">
+                            &#x1F33F;
+                        </div>
+                        <h5 style="font-size: 1.3rem; color: #2c3e50; font-weight: 600; margin-bottom: 10px; text-transform: uppercase;">Advanced Fertilizer Recommendations</h5>
+                        <p style="font-size: 1.1rem; color: #34495e;">To optimize soil health and growth.</p>
+                    </div>
+                    <div class="col-md-4 text-center mb-4">
+                        <div class="icon" style="font-size: 3.5rem; color: #2980b9; transition: transform 0.3s ease; margin-bottom: 15px; cursor: pointer;">
+                            &#x1F33F;
+                        </div>
+                        <h5 style="font-size: 1.3rem; color: #2c3e50; font-weight: 600; margin-bottom: 10px; text-transform: uppercase;">Real-time Disease Prediction</h5>
+                        <p style="font-size: 1.1rem; color: #34495e;">Get instant alerts to protect your crops.</p>
+                    </div>
+                </div>
+
+                <!-- Why Choose Us -->
+                <h4 style="font-size: 1.5rem; color: #27ae60; font-weight: 600; text-transform: uppercase; margin-top: 30px; letter-spacing: 1px;">Why Choose Us?</h4>
+                <p style="font-size: 1.1rem; color: #34495e; text-align: justify; line-height: 1.8; padding: 15px; background-color: #ffffff; border-left: 5px solid #27ae60; margin-top: 10px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+                    We empower farmers with the knowledge and tools to make smarter decisions that lead to higher profitability and sustainable farming practices. Our platform is user-friendly, reliable, and backed by cutting-edge technology.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Dynamic Graph Generation (Real-Time Data) -->
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-8">
+                <h4 class="text-center" style="color: #27ae60; font-size: 1.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Our Impact: Real-Time Analytics</h4>
+                <div style="height: 400px; border-radius: 8px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); overflow: hidden;">
+                    <canvas id="impactGraph"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Add Bootstrap JS for Carousel -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<!-- Include Chart.js for Graph -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Dynamic Graph Generation with Chart.js -->
+<script>
+    // Data for the chart (This can be dynamically generated based on your backend data)
+    const data = {
+        labels: ['Farmers Served', 'Increase in Crop Yield', 'Customer Support'],
+        datasets: [{
+            label: 'Impact Statistics',
+            data: [500, 50, 24], // Replace with dynamic data from your server or API
+            backgroundColor: ['#27ae60', '#2980b9', '#f39c12'],
+            borderColor: ['#1e7e34', '#21618c', '#e67e22'],
+            borderWidth: 1
+        }]
+    };
+
+    // Chart.js configuration
+    const ctx = document.getElementById('impactGraph').getContext('2d');
+    const impactGraph = new Chart(ctx, {
+        type: 'bar', // Bar chart type
+        data: data,
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(tooltipItem) {
+                            return tooltipItem.raw + ' units';
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true
+                },
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+
+    <!-- Services Section -->
+    <section class="blog">
+        <div class="container py-md-5">
+            <h3 class="heading mb-sm-5 mb-4 text-center">Our Services</h3>
+            <div class="row blog-grids">
+                <div class="col-lg-4 col-md-6 mb-lg-0 mb-sm-5 pb-lg-0 pb-5">
+                    <div class="blog-left text-center">
+                        <img src="{{ url_for('static', filename='images/s3.jpg') }}" class="img-fluid" alt="" />
+                        <a href="{{ url_for('crop_recommend') }}">
+                            <div class="blog-info">
+                                <h4>Crop Recommendation</h4>
+                                <p>Get recommendations on the best crops to plant based on your local conditions.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-lg-0 mb-sm-5 pb-lg-0 pb-md-5">
+                    <div class="blog-middle text-center">
+                        <img src="{{ url_for('static', filename='images/s2.jpg') }}" class="img-fluid" alt="" />
+                        <a href="{{ url_for('fertilizer_recommendation') }}">
+                            <div class="blog-info">
+                                <h4>Fertilizer Recommendation</h4>
+                                <p>We help you determine the ideal fertilizers for your crops for better yields.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="blog-right text-center">
+                        <img src="{{ url_for('static', filename='images/s4.jpg') }}" class="img-fluid" alt="" />
+                        <a href="{{ url_for('disease_prediction') }}">
+                            <div class="blog-info">
+                                <h4>Crop Disease Prediction</h4>
+                                <p>Identify diseases affecting your crops and learn how to treat them.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h3>What Our Clients Say</h3>
+        <div class="testimonial-item">
+            <p>"The Agro-Intelligence Platform has truly transformed my farming approach. The crop recommendations and fertilizer advice have significantly boosted my yields. Thank you!"</p>
+            <h5>John Doe, Farmer</h5>
+        </div>
+        <div class="testimonial-item">
+            <p>"Thanks to the disease prediction feature, I was able to protect my crops from diseases early on, saving me a lot of losses. Highly recommended!"</p>
+            <h5>Jane Smith, Agriculturist</h5>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="logo2">
+                <a href="{{ url_for('home') }}">Agro-Intelligence Platform</a>
+            </div>
+            <div class="contact-left-footer mt-3">
+                <p>© 2025 Agro-Intelligence Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="move-top"><i class="fas fa-arrow-up"></i></a>
+</body>
+
+</html> 
