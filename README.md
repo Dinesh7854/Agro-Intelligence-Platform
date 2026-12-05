@@ -42,9 +42,8 @@ Agro Intelligence Platform is a machine learning-based agricultural solution des
 ## 👨‍💻 Author
 
 **Dinesh Kumar Sahu**
-
 B.Tech in Computer Science and Engineering  
-GIET University, Gunupur
+
 
 ---
 
